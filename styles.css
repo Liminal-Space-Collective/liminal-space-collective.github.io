@@ -211,6 +211,14 @@ section {
   gap: 20px;
 }
 
+.benefit-subtitle {
+  display: block;
+  margin-top: 4px;
+  font-size: .85rem;
+  font-weight: normal;
+  line-height: 1.4;
+}
+
 .benefit p {
   margin-bottom: 0;
 }
@@ -229,7 +237,7 @@ details {
 details:last-child { border-bottom: 1px solid var(--black); }
 
 summary {
-  padding: 18px 0;
+  padding: 14px 0;
   cursor: pointer;
   font-weight: 700;
 }
