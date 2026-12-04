@@ -34,10 +34,31 @@
     <section aria-labelledby="membership-overview">
       <div class="wrap">
         <h2 id="membership-overview">Membership Overview Meeting</h2>
-        <iframe class="overview-video" title="LSC Member Benefits Presentation for 2027"
-          src="https://www.youtube.com/embed/q_P1vAfgZz4?rel=0&amp;start=1050" allowfullscreen
+        <iframe id="overview-player" class="overview-video" title="LSC Member Benefits Presentation for 2027"
+          src="https://www.youtube.com/embed/q_P1vAfgZz4?rel=0&amp;start=1050&amp;enablejsapi=1" allowfullscreen
           allow="accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;"
           referrerpolicy="strict-origin"></iframe>
+        <p><a href="https://www.youtube.com/watch?v=q_P1vAfgZz4&amp;t=1050s">Watch on YouTube from 17:30</a></p>
+        <script>
+          function onYouTubeIframeAPIReady() {
+            const frame = document.getElementById('overview-player');
+            const start = Number(new URL(frame.src).searchParams.get('start'));
+            let firstPlay = true;
+            new YT.Player(frame, {
+              events: {
+                onStateChange(event) {
+                  if (firstPlay && event.data === YT.PlayerState.PLAYING) {
+                    firstPlay = false;
+                    if (Math.abs(event.target.getCurrentTime() - start) > 2) {
+                      event.target.seekTo(start, true);
+                    }
+                  }
+                }
+              }
+            });
+          }
+        </script>
+        <script async src="https://www.youtube.com/iframe_api"></script>
       </div>
     </section>
     <section class="detail-section" id="friend">
